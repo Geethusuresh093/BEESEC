@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="description" content="BeeSec – Premium WPC doors, windows, frames, steel security solutions.">
+  <title>Bee Sec | Doors, Windows & Steel Doors</title>
+
+  <!-- Bootstrap CSS (only grid/utilities) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Dancing+Script:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      background: url("img/paper2.png");
+    }
+
+    /* ============ NAVBAR ============ */
+    .navbar-transparent {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 16px 0;
+      z-index: 1030;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-transparent.scrolled {
+      padding: 10px 0;
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo img {
+      height: 55px;
+      transition: transform 0.3s;
+    }
+
+    .nav-logo img:hover {
+      transform: scale(1.02);
+    }
+
+    .nav-items {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+    }
+
+    .nav-link-custom {
+      font-weight: 600;
+      font-size: 15px;
+      color: #1e2a2f;
+      text-decoration: none;
+      transition: 0.2s;
+      position: relative;
+      padding: 6px 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .nav-link-custom:hover {
+      color: #6b8f4e;
+    }
+
+    .nav-link-custom.active {
+      color: #6b8f4e;
+    }
+
+    .nav-link-custom.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 2.5px;
+      background: #6b8f4e;
+      border-radius: 2px;
+    }
+
+    .dropdown-custom {
+      position: relative;
+    }
+
+    .dropdown-menu-custom {
+      position: absolute;
+      top: 120%;
+      left: 0;
+      background: #fff;
+      min-width: 200px;
+      border-radius: 12px;
+      padding: 10px 0;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    .dropdown-menu-custom a {
+      display: block;
+      padding: 10px 18px;
+      color: #1e2a2f;
+      font-size: 14px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .dropdown-menu-custom a:hover {
+      background: #f5f5f5;
+      color: #6b8f4e;
+      padding-left: 22px;
+    }
+
+    .dropdown-custom:hover .dropdown-menu-custom {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .mobile-nav-toggle {
+      display: none;
+      background: #f0f0f0;
+      border: none;
+      font-size: 26px;
+      cursor: pointer;
+      border-radius: 10px;
+      padding: 6px 12px;
+    }
+
+    @media (max-width: 992px) {
+      .mobile-nav-toggle {
+        display: block;
+        z-index: 1050;
+      }
+
+      .nav-items {
+        position: fixed;
+        top: 0;
+        right: -320px;
+        width: 280px;
+        height: 100vh;
+        background: #ffffff;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        padding: 90px 28px 30px;
+        transition: right 0.3s ease;
+        z-index: 1040;
+        gap: 1.5rem;
+        box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .nav-items.active {
+        right: 0;
+      }
+
+      .close-menu-btn {
+        position: absolute;
+        top: 20px;
+        right: 24px;
+        font-size: 28px;
+        background: none;
+        border: none;
+        cursor: pointer;
+      }
+    }
+
+    /* ========== HERO SECTION ========== */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 620px;
+      overflow: hidden;
+      margin-top: 0;
+    }
+
+    .hero-right-img {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      height: 85%;
+      max-width: 45%;
+      object-fit: cover;
+      z-index: 2;
+      animation: floatImage 4s ease-in-out infinite, fadeRight 1s ease;
+    }
+
+    @keyframes floatImage {
+      0% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-15px);
+      }
+
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    @keyframes fadeRight {
+      from {
+        opacity: 0;
+        transform: translateX(60px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding-left: 8%;
+      color: #1e2a2f;
+      max-width: 700px;
+    }
+
+    .hero-content h1 {
+      font-family: 'Caveat', cursive;
+      font-size: 4rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #000;
+      animation: fadeUp 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-sub {
+      font-family: 'Dancing Script', cursive;
+      color: #6b8f4e;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      font-weight: 400;
+      animation: fadeUp 0.8s ease forwards;
+      animation-delay: 0.2s;
+      opacity: 0;
+    }
+
+    .explore-btn {
+      display: inline-block;
+      padding: 12px 28px;
+      background: linear-gradient(135deg, #1e2a2f, #0e1112);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 40px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      font-family: 'Caveat', cursive;
+      font-size: 1.2rem;
+      animation: fadeUp 0.8s ease forwards;
+      animation-delay: 0.4s;
+      opacity: 0;
+    }
+
+    .explore-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      background: linear-gradient(135deg, #6b8f4e, #72ae54);
+    }
+
+    .explore-btn:active {
+      transform: scale(0.96);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero-content {
+        padding-left: 5%;
+        padding-right: 5%;
+      }
+    }
+
+    /* ========== PREMIUM SECTION DIVIDERS ========== */
+    .section-divider {
+      width: 100%;
+      position: relative;
+      text-align: center;
+      padding: 20px 0;
+      background: transparent;
+    }
+
+    .divider-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .divider-line span {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #6b8f4e, #c8a86b, #6b8f4e, transparent);
+      border-radius: 2px;
+    }
+
+    .divider-icon {
+      font-size: 1.6rem;
+      color: #6b8f4e;
+      animation: pulseGlow 2s infinite;
+    }
+
+    @keyframes pulseGlow {
+
+      0%,
+      100% {
+        opacity: 0.5;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.1);
+        text-shadow: 0 0 8px #6b8f4e;
+      }
+    }
+
+    .divider-wave {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .divider-wave i {
+      font-size: 1.2rem;
+      color: #c8a86b;
+      animation: waveUp 1.5s infinite;
+    }
+
+    .divider-wave i:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .divider-wave i:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    .divider-wave i:nth-child(4) {
+      animation-delay: 0.6s;
+    }
+
+    .divider-wave i:nth-child(5) {
+      animation-delay: 0.8s;
+    }
+
+    @keyframes waveUp {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .divider-custom {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .divider-custom .leaf {
+      color: #6b8f4e;
+      font-size: 1rem;
+    }
+
+    .divider-custom .line-dash {
+      width: 80px;
+      height: 1px;
+      background: repeating-linear-gradient(90deg, #6b8f4e, #6b8f4e 8px, transparent 8px, transparent 16px);
+    }
+
+    /* ================= ABOUT SECTION ================= */
+    .about-section {
+      position: relative;
+      padding: 120px 8%;
+      background: url("img/about.png") center/cover no-repeat;
+      overflow: hidden;
+    }
+
+    /* DARK OVERLAY */
+    .about-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+  
+      z-index: 1;
+    }
+
+    /* SPARK EFFECT */
+    .about-section::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, #6b8f4e 1px, transparent 1px);
+      background-size: 5px 5px;
+      opacity: 0.15;
+      animation: spark 3s linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes spark {
+      from {
+        background-position: 0 0;
+      }
+
+      to {
+        background-position: 200px 200px;
+      }
+    }
+
+    /* CONTENT */
+    .about-container {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .section-badge {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 8px 20px;
+      border-radius: 30px;
+      color: #6b8f4e;
+    }
+
+    .about-title {
+      font-size: 3rem;
+      color: #000;
+      margin: 20px 0;
+    }
+
+    .about-title span {
+      color: #6b8f4e;
+    }
+
+    .about-description {
+      color: #000;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    /* PRODUCT CARDS */
+    .product-showcase {
+      display: flex;
+      gap: 30px;
+      margin-top: 50px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .product-card {
+      width: 320px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      transition: 0.4s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card-img-top {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 20px;
+      color: #000;
+    }
+
+    .card-title {
+      color: #6b8f4e;
+    }
+
+    .feature-list {
+      list-style: none;
+    }
+
+    .feature-list li {
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    /* BUTTON */
+    .btn-soft {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 18px;
+      border-radius: 30px;
+      background: #000;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .btn-soft:hover {
+      background: #6b8f4e;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+
+      .product-showcase {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    /* SECTION */
+    .feature-section {
+      padding: 100px 5%;
+      text-align: center;
+      background: url("img/iconbg.png") center/cover no-repeat;
+      position: relative;
+    }
+
+    /* DARK OVERLAY */
+    .feature-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+     
+    }
+
+    .feature-title {
+      color: #000;
+      font-size: 2.5rem;
+      margin-bottom: 50px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ROW */
+    .feature-row {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ITEM */
+    .feature-item {
+      position: relative;
+      width: 180px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    /* HEXAGON */
+    .hexagon {
+      width: 160px;
+      aspect-ratio: 1 / 1;
+      /* 🔥 keeps perfect shape */
+
+      background: #6b8f4e;
+
+      clip-path: polygon(50% 0%,
+          93% 25%,
+          93% 75%,
+          50% 100%,
+          7% 75%,
+          7% 25%);
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-size: 42px;
+      transition: 0.5s ease;
+    }
+
+    /* ROTATE ON HOVER */
+    .feature-item:hover .hexagon {
+      transform: rotateY(180deg) scale(1.1);
+      background: #6b8f4e;
+      color: #000;
+    }
+
+    /* TEXT BELOW ICON */
+    .feature-item p {
+      margin-top: 18px;
+      color: #000;
+      font-size: 18px;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    /* HIDDEN CONTENT BOX */
+    .feature-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+
+      transform: translate(-50%, -50%) scale(0.8);
+      width: 260px;
+
+      background: #6b8f4e;
+      color: #000;
+      padding: 20px;
+      border-radius: 10px;
+
+      opacity: 0;
+      transition: 0.4s;
+    }
+
+    /* SHOW ON HOVER */
+    .feature-item:hover .feature-content {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* TEXT STYLE */
+    .feature-content h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .feature-content p {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar-transparent" id="mainNav">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <a href="#"><img src="img/BEESEC LOGO.png" alt="Logo"
+            onerror="this.src='https://placehold.co/200x80?text=BeeSec'"></a>
+      </div>
+      <div class="nav-items" id="navMenu">
+        <button class="close-menu-btn d-lg-none" id="closeMenu">✕</button>
+        <a href="#" class="nav-link-custom active">Home</a>
+        <a href="#" class="nav-link-custom">About Us</a>
+        <div class="dropdown-custom">
+          <a href="#" class="nav-link-custom">Products ▾</a>
+          <div class="dropdown-menu-custom">
+            <a href="#">WPC Doors</a>
+            <a href="#">WPC Windows</a>
+            <a href="#">Steel Doors</a>
+          </div>
+        </div>
+        <a href="#" class="nav-link-custom">Gallery</a>
+        <a href="#" class="nav-link-custom">Contact Us</a>
+      </div>
+      <button class="mobile-nav-toggle d-lg-none" id="mobileMenuToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero-banner">
+    <img class="hero-right-img" src="img/splash .png" alt="Hero visual"
+      onerror="this.src='https://placehold.co/800x900?text=Premium+Doors'">
+    <div class="hero-content">
+      <h1>Close the Door on Ordinary.</h1>
+      <p class="hero-sub">Premium WPC Doors, Windows & Steel<br> Security Solutions</p>
+      <a href="#" class="explore-btn">Explore Collection →</a>
+    </div>
+  </section>
+
+  <!-- DIVIDER 1: After Hero -->
+  <div class="section-divider" data-aos="fade-up">
+    <div class="divider-wave">
+      <i class="fas fa-seedling"></i>
+      <i class="fas fa-door-open"></i>
+      <i class="fas fa-shield-alt"></i>
+      <i class="fas fa-door-open"></i>
+      <i class="fas fa-seedling"></i>
+    </div>
+  </div>
+
+  <!-- ABOUT SECTION with Premium Steel Manufacturing Background Image -->
+  <section class="about-section">
+    <div class="about-shape"></div>
+    <div class="about-shape-left"></div>
+    <div class="about-container">
+
+      <h2 class="about-title" data-aos="fade-up" data-aos-delay="50">
+        Engineered Strength,<br>
+        <span>Wood-Look Elegance</span>
+      </h2>
+      <p class="about-description" data-aos="fade-up" data-aos-delay="100">
+        At BeeSec, we merge uncompromising security with modern aesthetics. Our premium WPC doors & windows deliver
+        weatherproof durability and timeless wood finishes, while our <strong>steel security doors</strong> provide
+        fortress-like
+        protection without sacrificing style. Every product is crafted in state-of-the-art facilities where sparks fly
+        and precision meets passion — built for Indian homes, commercial spaces, and modern architecture.
+      </p>
+
+      <div class="product-showcase">
+        <div class="product-card" data-aos="fade-up" data-aos-delay="150">
+          <div class="img-wrapper">
+            <img class="card-img-top" src="img/aboutdoor.png" alt="WPC Door"
+              onerror="this.src='https://placehold.co/600x400/e0e7dd/6b8f4e?text=WPC+Doors'">
+          </div>
+          <div class="card-body">
+            <div class="card-title"><i class="fas fa-tree"></i> WPC Doors</div>
+            <p class="card-text">Eco-friendly, waterproof & termite-proof. Realistic wood grain texture with zero
+              maintenance.</p>
+            <ul class="feature-list">
+              <li><i class="fas fa-check-circle"></i> 100% waterproof & fire-retardant</li>
+              <li><i class="fas fa-check-circle"></i> 10+ years color stability</li>
+              <li><i class="fas fa-check-circle"></i> Customizable laminates & finishes</li>
+            </ul>
+            <a href="#" class="btn-soft">Discover Collection →</a>
+          </div>
+        </div>
+
+        <div class="product-card" data-aos="fade-up" data-aos-delay="250">
+          <div class="img-wrapper">
+            <img class="card-img-top" src="img/aboutwin.png" alt="WPC Windows"
+              onerror="this.src='https://placehold.co/600x400/e0e7dd/6b8f4e?text=WPC+Windows'">
+          </div>
+          <div class="card-body">
+            <div class="card-title"><i class="fas fa-window-maximize"></i> WPC Windows</div>
+            <p class="card-text">Sleek, energy-efficient frames that resist warping, rotting, and rust. Sliding,
+              casement designs.</p>
+            <ul class="feature-list">
+              <li><i class="fas fa-check-circle"></i> Double-glazing compatible</li>
+              <li><i class="fas fa-check-circle"></i> UV-resistant + noise reduction</li>
+              <li><i class="fas fa-check-circle"></i> Sustainable & zero VOC</li>
+            </ul>
+            <a href="#" class="btn-soft">Explore Windows →</a>
+          </div>
+        </div>
+
+        <div class="product-card" data-aos="fade-up" data-aos-delay="350">
+          <div class="img-wrapper" style="position: relative;">
+
+            <img class="card-img-top" src="img/aboutsteel.png" alt="Steel Door"
+              onerror="this.src='https://placehold.co/600x400/2c3e50/ffffff?text=Steel+Doors'">
+          </div>
+          <div class="card-body">
+            <div class="card-title"><i class="fas fa-shield-hooded"></i> Steel Doors</div>
+            <p class="card-text">Fortress-grade security meets modern design. Multi-point locking, anti-corrosion
+              coating, and premium powder finish — forged with precision.</p>
+            <ul class="feature-list">
+              <li><i class="fas fa-check-circle"></i> 2mm thick galvanized steel</li>
+              <li><i class="fas fa-check-circle"></i> Fire-rated & impact-resistant</li>
+              <li><i class="fas fa-check-circle"></i> Custom powder-coated colors</li>
+            </ul>
+            <a href="#" class="btn-soft">View Steel Range →</a>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+  </section>
+
+  <!-- DIVIDER 2: Between About and Why Choose -->
+  <!-- <div class="section-divider" data-aos="fade-up">
+    <div class="divider-custom">
+      <i class="fas fa-leaf leaf"></i>
+      <div class="line-dash"></div>
+      <i class="fas fa-bee divider-icon"></i>
+      <div class="line-dash"></div>
+      <i class="fas fa-leaf leaf"></i>
+    </div>
+  </div> -->
+  <section class="feature-section">
+
+    <h2 class="feature-title">FREE FROM EVERY WORRY</h2>
+
+    <div class="feature-row">
+
+      <!-- ITEM -->
+      <div class="feature-item">
+        <div class="hexagon">
+          <i class="fas fa-cloud-sun-rain"></i>
+        </div>
+        <p>WEATHER PROOF</p>
+
+        <div class="feature-content">
+          <h3>WEATHER PROOF DOORS</h3>
+          <p>
+            Not just a fair-weather friend. Smart Doors don’t shrink or swell
+            with changing weather. Perfect for monsoon protection.
+          </p>
+        </div>
+      </div>
+
+      <!-- ITEM -->
+      <div class="feature-item">
+        <div class="hexagon">
+          <i class="fas fa-bug"></i>
+        </div>
+        <p>TERMITE PROOF</p>
+
+        <div class="feature-content">
+          <h3>TERMITE PROOF DOORS</h3>
+          <p>No more hollow knocks. Smart Doors fully eliminates the possibility of a termite attack. A guaranteed fix
+            for a termite free home.</p>
+        </div>
+      </div>
+
+      <!-- ITEM -->
+      <div class="feature-item">
+        <div class="hexagon">
+          <i class="fas fa-fire"></i>
+        </div>
+        <p>FIRE RESISTANT</p>
+
+        <div class="feature-content">
+          <h3>Fire Resistant Doors</h3>
+          <p>You will need a furnace to bring this down. Smart Doors stands tall in the case of fire and could give up
+            to 2 hours of “evacuation time”. A perfect solution for a stress-free exit.</p>
+        </div>
+      </div>
+
+      <!-- ITEM -->
+      <div class="feature-item">
+        <div class="hexagon">
+          <i class="fas fa-tools"></i>
+        </div>
+        <p>EASY INSTALL</p>
+
+        <div class="feature-content">
+          <h3>Easy To Install</h3>
+          <p>You will need a furnace to bring this down. Smart Doors stands tall in the case of fire and could give up
+            to 2 hours of “evacuation time”. A perfect solution for a stress-free exit.</p>
+        </div>
+      </div>
+
+      <!-- ITEM -->
+      <div class="feature-item">
+        <div class="hexagon">
+          <i class="fas fa-recycle"></i>
+        </div>
+        <p>ECO FRIENDLY</p>
+
+        <div class="feature-content">
+          <h3>ECO FRIENDLY</h3>
+          <p>No trees were trimmed to construct this door. Smart Doors is an environmental friendly steel door
+            manufactured in a compliant facility.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- DIVIDER 3: Elegant End Cap -->
+  <div class="section-divider" data-aos="fade-up">
+    <div class="divider-line">
+      <span></span>
+      <i class="fas fa-heart divider-icon"></i>
+      <span></span>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const navbar = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+    });
+
+    const menu = document.getElementById('navMenu');
+    const toggleBtn = document.getElementById('mobileMenuToggle');
+    const closeBtn = document.getElementById('closeMenu');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => menu.classList.add('active'));
+      closeBtn.addEventListener('click', () => menu.classList.remove('active'));
+    }
+
+    const fadeElements = document.querySelectorAll('[data-aos]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0px)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -20px 0px" });
+    fadeElements.forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(25px)';
+      el.style.transition = 'opacity 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.7s ease';
+      observer.observe(el);
+    });
+
+    document.querySelectorAll('.product-card').forEach(card => {
+      card.style.transition = 'all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1)';
+    });
+
+    const steelImg = document.querySelector('.product-card:last-child .card-img-top');
+    if (steelImg && steelImg.complete && steelImg.naturalWidth === 0) {
+      steelImg.src = "https://placehold.co/600x400/2A3A3F/D4AF37?text=Heavy+Gauge+Steel+Door";
+    }
+    document.querySelectorAll(".feature-item").forEach(item => {
+      item.addEventListener("mouseenter", () => {
+        item.classList.add("active");
+      });
+
+      item.addEventListener("mouseleave", () => {
+        item.classList.remove("active");
+      });
+    });
+  </script>
+</body>
+
+</html>
